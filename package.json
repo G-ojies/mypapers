@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Your exam timetable, cut down to your papers.",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "license": "MIT",
   "dependencies": {
