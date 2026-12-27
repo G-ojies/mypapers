@@ -1,0 +1,14 @@
+{
+  "name": "mypapers",
+  "version": "1.0.0",
+  "description": "Your exam timetable, cut down to your papers.",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  },
+  "type": "module",
+  "private": true
+}

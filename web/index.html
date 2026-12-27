@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPapers: your exam timetable, just your papers</title>
+<meta name="description" content="Upload your faculty exam timetable PDF, type your course codes, and get only your papers, with clashes flagged and a calendar file. Works offline. Nothing is uploaded.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="mark" aria-hidden="true">▦</span> MyPapers</h1>
+    <p class="lede">Your exam timetable, cut down to your papers.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="step" id="step-file">
+    <h2><span class="num">1</span> Your faculty timetable</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <span class="drop-main">Choose the timetable PDF</span>
+      <span class="drop-sub">The one shared on WhatsApp or the notice board</span>
+    </label>
+    <p class="or">or <button type="button" class="link" id="try-sample">try a sample timetable</button></p>
+    <p class="status" id="file-status" role="status"></p>
+  </section>
+
+  <section class="step" id="step-courses">
+    <h2><span class="num">2</span> Your courses</h2>
+    <label for="courses" class="hint">Type your course codes, including carry-overs. Commas or spaces are fine.</label>
+    <textarea id="courses" rows="3" placeholder="CSC328, ICT305, MTH202, GST" spellcheck="false" autocapitalize="characters"></textarea>
+  </section>
+
+  <section id="results" hidden>
+    <div class="summary" id="summary"></div>
+    <div id="alerts"></div>
+    <div id="list"></div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="dl-ics">Add to my calendar</button>
+      <button type="button" class="btn" id="dl-png">Save as image</button>
+      <button type="button" class="btn" id="copy-text">Copy as text</button>
+    </div>
+    <p class="note">Always check against the official timetable. Changes are announced by your faculty.</p>
+  </section>
+
+  <section class="step" id="step-compare" hidden>
+    <h2><span class="num">3</span> Got a new version?</h2>
+    <p class="hint">Timetables get revised. Choose the new PDF and MyPapers shows which of your papers moved.</p>
+    <label class="drop small">
+      <input type="file" id="file-new" accept="application/pdf,.pdf">
+      <span class="drop-main">Choose the new version</span>
+    </label>
+    <div id="changes"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Your timetable is read on this phone. Nothing is uploaded. After the first visit MyPapers works without data.</p>
+  <p><a href="https://github.com/G-ojies/mypapers">Source code</a> · MIT licence</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

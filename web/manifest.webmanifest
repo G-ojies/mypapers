@@ -1,0 +1,10 @@
+{
+  "name": "MyPapers",
+  "short_name": "MyPapers",
+  "description": "Your exam timetable, cut down to your papers.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1f4d3a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

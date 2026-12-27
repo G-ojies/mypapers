@@ -1,0 +1,6 @@
+node_modules/
+*.docx
+# never commit real timetables; only the made-up samples in web/samples
+*.pdf
+!web/samples/sample-timetable-v1.pdf
+!web/samples/sample-timetable-v2.pdf

@@ -1,0 +1,10 @@
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { readFileSync } from 'node:fs';
+import { extractPages } from '../web/src/pdf-items.js';
+import { parseTimetable } from '../web/src/parse.js';
+const pages = await extractPages(pdfjs, new Uint8Array(readFileSync(process.argv[2])));
+const r = parseTimetable(pages);
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+console.log(r.title); console.log('warnings', r.warnings);
+for (const e of r.entries) console.log(e.date, e.day, hm(e.start) + '-' + hm(e.end), e.label.padEnd(22), e.codes.join(','), '|', e.venues.join(','));
+console.log('venueKey', r.venueKey);
